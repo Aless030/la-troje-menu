@@ -1,0 +1,114 @@
+/* ---------- Fuentes (incluidas en el proyecto) ---------- */
+@font-face { font-family: "Tinos"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/tinos-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Tinos"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/tinos-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Tinos"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/tinos-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif"; font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; src: url("fonts/titulo.woff2") format("woff2"); }
+
+:root {
+  --papel: #f6f0e4;
+  --tinta: #17100b;
+  --rojo: #c92216;
+  --titulo: "Noto Serif", Georgia, serif;
+  --texto: "Tinos", "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--papel); color: var(--tinta); font: 17px/1.4 var(--texto); }
+img { display: block; max-width: 100%; height: auto; }
+
+.portada, main, footer { max-width: 760px; margin: 0 auto; padding-inline: 18px; }
+
+/* ---------- Portada ---------- */
+.portada { padding-top: 14px; text-align: center; }
+.linea-top {
+  display: flex; justify-content: space-between;
+  font-style: italic; font-size: 14px;
+  padding-bottom: 6px; border-bottom: 2px solid var(--tinta);
+}
+h1, h2, .estrella h3 { font-family: var(--titulo); font-stretch: 75%; font-weight: 800; }
+h1 { font-size: clamp(54px, 18vw, 116px); line-height: 1.15; white-space: nowrap; }
+.franja {
+  border-top: 5px solid var(--rojo);
+  box-shadow: inset 0 3px var(--papel), inset 0 4px var(--rojo);
+  border-bottom: 2px solid var(--tinta);
+  padding: 9px 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .18em;
+}
+.lema { font-style: italic; padding: 8px 0; }
+
+/* ---------- Navegación fija ---------- */
+.menu-nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  padding: 10px max(18px, calc((100% - 724px) / 2));
+  background: var(--papel); border-block: 1px solid var(--tinta);
+}
+.menu-nav::-webkit-scrollbar { display: none; }
+.menu-nav a {
+  flex: 1 0 auto; text-align: center; text-decoration: none; color: inherit;
+  font-weight: 700; padding: 8px 15px;
+  border: 1px solid var(--tinta); border-radius: 99px;
+}
+.menu-nav a.activo { background: var(--tinta); color: var(--papel); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+
+/* ---------- Secciones y platos ---------- */
+section { scroll-margin-top: 66px; padding-top: 22px; }
+section h2 {
+  text-align: center; font-size: clamp(40px, 12vw, 62px); line-height: 1.15;
+  border-bottom: 6px double var(--tinta);
+}
+
+.plato {
+  display: grid; grid-template-columns: 40% 1fr; gap: 14px; align-items: center;
+  padding: 16px 0; border-bottom: 1px solid rgba(23,16,11,.35);
+}
+.plato img { width: 100%; }
+.plato h3 { font-size: 19px; line-height: 1.2; }
+.plato h3 span { display: block; }
+.plato h3 b { display: block; color: var(--rojo); font-size: 22px; margin-top: 2px; }
+.plato p { font-size: 15.5px; margin-top: 4px; }
+
+.estrella { text-align: center; padding: 18px 0 20px; border-bottom: 6px double var(--tinta); }
+.estrella img { width: min(100%, 400px); margin: 0 auto; }
+.estrella h3 { font-size: clamp(32px, 9vw, 44px); line-height: 1.2; margin-top: 8px; }
+.estrella h3 b { color: var(--rojo); white-space: nowrap; margin-left: .2em; }
+.estrella p { max-width: 34em; margin: 4px auto 0; }
+
+.nota { text-align: center; font-style: italic; font-size: 15px; padding: 18px 0; }
+
+/* ---------- Historia ---------- */
+.historia { border-block: 2px solid var(--tinta); padding: 4px 0; text-align: center; }
+.historia summary { cursor: pointer; font-weight: 700; font-size: 19px; padding: 12px; }
+.historia h2 { font-size: 30px; line-height: 1.2; margin: 8px 0 12px; }
+.historia img { width: 100%; border: 1px solid var(--tinta); }
+.historia p { margin: 12px 0; }
+
+footer { text-align: center; padding-block: 24px 36px; font-size: 15px; }
+footer img { margin: 0 auto 12px; width: 90px; }
+
+/* ---------- Tablet y computadora ---------- */
+@media (min-width: 640px) {
+  section { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section h2, .estrella { grid-column: 1 / -1; }
+  .plato { grid-template-columns: 1fr; align-content: start; text-align: center; }
+  .plato img { max-width: 300px; margin: 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Funde el fondo de las fotos con el color del papel */
+.plato img, .estrella img { mix-blend-mode: darken; }
+
+/* En celular, que entren las 5 categorías */
+@media (max-width: 480px) {
+  .menu-nav { gap: 5px; padding-inline: 8px; }
+  .menu-nav a { padding: 8px 7px; font-size: 15px; }
+}
+
+@media (min-width: 640px) {
+  /* Centra las empanadas, que quedan solas en su fila */
+  #piqueos .plato:nth-of-type(3) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 14px); }
+}
