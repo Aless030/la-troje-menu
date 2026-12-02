@@ -5,7 +5,7 @@
 @font-face { font-family: "Noto Serif"; font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; src: url("fonts/titulo.woff2") format("woff2"); }
 
 :root {
-  --papel: #f6f0e4;
+  --papel: #f5f1e5;
   --tinta: #17100b;
   --rojo: #c92216;
   --titulo: "Noto Serif", Georgia, serif;
@@ -14,7 +14,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { background: var(--papel); color: var(--tinta); font: 17px/1.4 var(--texto); }
+body { background: var(--papel) url("img/papel.jpg"); color: var(--tinta); font: 17px/1.4 var(--texto); }
 img { display: block; max-width: 100%; height: auto; }
 
 .portada, main, footer { max-width: 760px; margin: 0 auto; padding-inline: 18px; }
@@ -41,7 +41,7 @@ h1 { font-size: clamp(54px, 18vw, 116px); line-height: 1.15; white-space: nowrap
   position: sticky; top: 0; z-index: 10;
   display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
   padding: 10px max(18px, calc((100% - 724px) / 2));
-  background: var(--papel); border-block: 1px solid var(--tinta);
+  background: var(--papel) url("img/papel.jpg"); border-block: 1px solid var(--tinta);
 }
 .menu-nav::-webkit-scrollbar { display: none; }
 .menu-nav a {
@@ -60,7 +60,7 @@ section h2 {
 }
 
 .plato {
-  display: grid; grid-template-columns: 40% 1fr; gap: 14px; align-items: center;
+  display: grid; grid-template-columns: 1fr; gap: 8px; align-content: start;
   padding: 16px 0; border-bottom: 1px solid rgba(23,16,11,.35);
 }
 .plato img { width: 100%; }
@@ -70,7 +70,7 @@ section h2 {
 .plato p { font-size: 15.5px; margin-top: 4px; }
 
 .estrella { text-align: center; padding: 18px 0 20px; border-bottom: 6px double var(--tinta); }
-.estrella img { width: min(100%, 400px); margin: 0 auto; }
+.estrella img { width: min(100%, 560px); margin: 0 auto; }
 .estrella h3 { font-size: clamp(32px, 9vw, 44px); line-height: 1.2; margin-top: 8px; }
 .estrella h3 b { color: var(--rojo); white-space: nowrap; margin-left: .2em; }
 .estrella p { max-width: 34em; margin: 4px auto 0; }
@@ -91,8 +91,8 @@ footer img { margin: 0 auto 12px; width: 90px; }
 @media (min-width: 640px) {
   section { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
   section h2, .estrella { grid-column: 1 / -1; }
-  .plato { grid-template-columns: 1fr; align-content: start; text-align: center; }
-  .plato img { max-width: 300px; margin: 0 auto; }
+  
+  
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -100,7 +100,7 @@ footer img { margin: 0 auto 12px; width: 90px; }
 }
 
 /* Funde el fondo de las fotos con el color del papel */
-.plato img, .estrella img { mix-blend-mode: darken; }
+.plato img, .estrella img { mix-blend-mode: normal; }
 
 /* En celular, que entren las 5 categorías */
 @media (max-width: 480px) {
